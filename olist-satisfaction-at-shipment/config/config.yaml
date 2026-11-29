@@ -1,0 +1,61 @@
+# Pipeline configuration. Every value here overrides the default in
+# src/olist_pipeline/config.py; delete a key to fall back to the default.
+
+paths:
+  raw_dir: data/raw            # Olist CSVs (never committed)
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  reports_dir: reports
+
+# Target: 3 classes, matching the team EDA (Person 3).
+labels:
+  dissatisfied_max: 2          # review_score <= 2  -> class 0 (Dissatisfied)
+  neutral_score: 3             # review_score == 3  -> class 1 (Neutral)
+                               # review_score >= 4  -> class 2 (Satisfied)
+
+# Chronological split on the order PURCHASE date (inclusive bounds).
+# Orders purchased before train_start (2016) are excluded from modelling
+# data, but still feed historical features as past events.
+split:
+  train_start: "2017-01-01"
+  train_end: "2018-05-31"
+  val_start: "2018-06-01"
+  val_end: "2018-06-30"
+  test_start: "2018-07-01"
+  test_end: "2018-08-31"
+
+# Historical (as-of) features.
+history:
+  window_days: 90              # rolling window for seller/category/state
+  platform_window_days: 30     # rolling window for platform-wide rates
+  shrinkage: 20.0              # pseudo-count pulling small samples to the platform rate
+
+# Responsible AI
+privacy:
+  salt_env_var: OLIST_PIPELINE_SALT   # export a secret value before running
+  hash_length: 16
+  k_anonymity_k: 5
+  # Columns that can act as proxies for socio-economic status (location).
+  # Kept by default for the logistics signal; pass --drop-sensitive-proxies
+  # to exclude them from the model-ready matrices.
+  sensitive_proxy_columns:
+    - customer_state
+    - customer_region
+    - seller_state
+    - seller_region
+    - distance_km
+
+# Preprocessing (all statistics are fitted on the TRAIN split only).
+preprocessing:
+  rare_category_min_frequency: 200
+  winsor_lower: 0.005
+  winsor_upper: 0.995
+
+# Geolocation sanity filter (Brazil bounding box).
+geo:
+  lat_min: -34.0
+  lat_max: 6.0
+  lng_min: -74.0
+  lng_max: -34.0
+
+random_seed: 42

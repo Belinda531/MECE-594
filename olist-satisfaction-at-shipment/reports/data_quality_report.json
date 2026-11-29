@@ -1,0 +1,212 @@
+{
+  "config": {
+    "split": {
+      "train_start": "2017-01-01",
+      "train_end": "2018-05-31",
+      "val_start": "2018-06-01",
+      "val_end": "2018-06-30",
+      "test_start": "2018-07-01",
+      "test_end": "2018-08-31"
+    },
+    "labels": {
+      "dissatisfied_max": 2,
+      "neutral_score": 3
+    }
+  },
+  "orders": {
+    "rows_raw": 99441,
+    "duplicate_order_ids_removed": 0,
+    "flag_handoff_before_purchase": 166,
+    "flag_approval_after_handoff": 1359,
+    "flag_delivered_before_handoff": 23,
+    "missing_carrier_date": 1783,
+    "missing_approved_at": 160
+  },
+  "reviews": {
+    "rows_raw": 99224,
+    "exact_duplicates_removed": 0,
+    "invalid_scores_removed": 0,
+    "extra_reviews_dropped_keep_first": 551
+  },
+  "items": {
+    "duplicate_rows_removed": 0,
+    "non_positive_price_removed": 0,
+    "negative_freight_set_to_zero": 0
+  },
+  "products": {
+    "product_weight_g_non_positive_to_nan": 4,
+    "product_length_cm_non_positive_to_nan": 0,
+    "product_height_cm_non_positive_to_nan": 0,
+    "product_width_cm_non_positive_to_nan": 0,
+    "categories_untranslated_kept_original": 0,
+    "missing_category": 610
+  },
+  "payments": {
+    "duplicate_rows_removed": 0,
+    "not_defined_to_other": 3,
+    "installments_below_1_set_to_1": 2,
+    "negative_value_set_to_zero": 0
+  },
+  "geolocation": {
+    "rows_raw": 1000163,
+    "exact_duplicates_removed": 280009,
+    "points_outside_brazil_removed": 33,
+    "zip_prefixes_with_centroid": 19010
+  },
+  "features": {
+    "orders_total": 99441,
+    "orders_with_carrier_date": 97658,
+    "orders_without_distance": 1265
+  },
+  "cohort": {
+    "eligible_orders": 96702,
+    "by_split_incl_excluded": {
+      "train": 77815,
+      "test": 12503,
+      "val": 6113,
+      "excluded": 271
+    },
+    "order_status": {
+      "delivered": 95612,
+      "shipped": 1025,
+      "canceled": 65
+    }
+  },
+  "privacy": {
+    "salt_from_environment": true,
+    "k_anonymity_audits": [
+      {
+        "quasi_identifiers": [
+          "customer_state",
+          "product_category",
+          "week"
+        ],
+        "k": 5,
+        "n_groups": 25856,
+        "min_group_size": 1,
+        "groups_below_k": 21172,
+        "rows_below_k": 34331,
+        "share_rows_below_k": 0.3560162188507845
+      },
+      {
+        "quasi_identifiers": [
+          "customer_region",
+          "product_category",
+          "month"
+        ],
+        "k": 5,
+        "n_groups": 4182,
+        "min_group_size": 1,
+        "groups_below_k": 1962,
+        "rows_below_k": 3872,
+        "share_rows_below_k": 0.040153062811751405
+      }
+    ],
+    "sensitive_proxy_columns": [
+      "customer_state",
+      "customer_region",
+      "seller_state",
+      "seller_region",
+      "distance_km"
+    ],
+    "dropped_before_loading": [
+      "review_comment_title",
+      "review_comment_message",
+      "review_id",
+      "customer_city",
+      "seller_city"
+    ],
+    "dropped_before_saving": [
+      "raw order/customer/seller/product ids",
+      "zip prefixes",
+      "coordinates",
+      "exact timestamps"
+    ]
+  },
+  "class_distribution": {
+    "test": {
+      "n": 12503,
+      "Dissatisfied": 1220,
+      "Neutral": 875,
+      "Satisfied": 10408,
+      "Dissatisfied_share": 0.0976,
+      "Neutral_share": 0.07,
+      "Satisfied_share": 0.8324
+    },
+    "train": {
+      "n": 77815,
+      "Dissatisfied": 10955,
+      "Neutral": 6697,
+      "Satisfied": 60163,
+      "Dissatisfied_share": 0.1408,
+      "Neutral_share": 0.0861,
+      "Satisfied_share": 0.7732
+    },
+    "val": {
+      "n": 6113,
+      "Dissatisfied": 638,
+      "Neutral": 412,
+      "Satisfied": 5063,
+      "Dissatisfied_share": 0.1044,
+      "Neutral_share": 0.0674,
+      "Satisfied_share": 0.8282
+    }
+  },
+  "label_maturity": {
+    "train": {
+      "labels_answered_after_split_end": 2697,
+      "share": 0.0347
+    },
+    "val": {
+      "labels_answered_after_split_end": 2419,
+      "share": 0.3957
+    },
+    "test": {
+      "labels_answered_after_split_end": 629,
+      "share": 0.0503
+    }
+  },
+  "model_ready": {
+    "n_columns": 153,
+    "dropped_sensitive_proxies": false,
+    "missingness_before_imputation_train": {
+      "approval_lag_hours": 0.0076,
+      "distance_km": 0.0052,
+      "total_weight_g": 0.0002,
+      "total_volume_cm3": 0.0002,
+      "photos_mean": 0.0162,
+      "name_length_mean": 0.0162,
+      "description_length_mean": 0.0162
+    }
+  },
+  "checks": {
+    "schema_and_pii": {
+      "columns": 75,
+      "passed": true
+    },
+    "split_integrity": {
+      "train_range": [
+        "2017-01-05",
+        "2018-05-31"
+      ],
+      "val_range": [
+        "2018-06-01",
+        "2018-06-30"
+      ],
+      "test_range": [
+        "2018-07-01",
+        "2018-08-29"
+      ],
+      "passed": true
+    },
+    "scaler_fitted_on_train_only": {
+      "scaled_columns_checked": 54,
+      "passed": true
+    },
+    "history_causality": {
+      "rows_compared": 84542,
+      "features_compared": 21,
+      "passed": true
+    }
+  }
+}
