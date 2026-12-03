@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+private_inputs/
+private_runs/
+data/raw/
+*.parquet
+*.joblib
+*.pkl
+*.npz
+*.zip
+.env
+.env.*
