@@ -1,0 +1,63 @@
+feature,type,group,use,definition
+purchase_hour,numeric,calendar,common,Hour of day of the purchase (0-23).
+purchase_dow,numeric,calendar,common,Day of week of the purchase (Monday = 0).
+purchase_month,numeric,calendar,common,"Calendar month of the purchase (1-12), for seasonality."
+is_weekend,numeric,calendar,common,Purchased on a Saturday or Sunday.
+is_black_friday_week,numeric,calendar,common,Purchased in the Black Friday week (20-27 Nov).
+promised_days,numeric,Time and logistics,common,Days between purchase and the estimated delivery date shown to the customer.
+shipping_limit_slack_days,numeric,Time and logistics,common,Days the seller has between purchase and the shipping limit date.
+approval_lag_hours,numeric,Time and logistics,common,Elapsed hours from purchase to approval when purchase <= approval <= handoff. Missing otherwise.
+approval_known_at_handoff,numeric,Time and logistics,common,1 if a recorded approval falls between purchase and handoff inclusive.
+handoff_days,numeric,Time and logistics,common,Elapsed days from purchase to carrier handoff on the valid local-time chronology.
+days_left_after_handoff,numeric,Time and logistics,common,Days between carrier handoff and the promised date (negative = already overdue).
+handoff_vs_limit_days,numeric,Time and logistics,common,"Handoff minus the latest item shipping limit, in days (positive = seller late)."
+seller_late_handoff,numeric,Time and logistics,common,1 if handoff followed the latest item shipping deadline. Unknown for a missing deadline.
+same_state,numeric,Geography,common,Seller and customer are in the same state.
+same_region,numeric,Geography,common,Seller and customer are in the same macro-region.
+customer_state,categorical,Geography,common,Customer state (UF). Sensitive proxy: audit before use.
+seller_state,categorical,Geography,common,State of the main seller. Sensitive proxy: audit before use.
+customer_region,categorical,Geography,common,Customer macro-region. Sensitive proxy.
+seller_region,categorical,Geography,common,Seller macro-region. Sensitive proxy.
+n_items,numeric,order_complexity,common,Number of items in the order.
+n_distinct_products,numeric,order_complexity,common,Number of distinct products in the order.
+n_sellers,numeric,order_complexity,common,Number of distinct sellers in the order.
+multi_seller,numeric,order_complexity,common,Order fulfilled by more than one seller.
+total_price,numeric,Price and payment,common,Sum of item prices (BRL).
+total_freight,numeric,Price and payment,common,Sum of freight charges (BRL).
+freight_ratio,numeric,Price and payment,common,Total freight divided by total item price.
+max_item_price,numeric,Price and payment,common,Highest single item price (BRL).
+mean_item_price,numeric,Price and payment,common,Average item price (BRL).
+product_category,categorical,Product,common,English category of the most expensive item.
+n_categories,numeric,Product,common,Number of distinct categories in the order.
+total_weight_g,numeric,Product,common,Sum of product weights (grams).
+total_volume_cm3,numeric,Product,common,Sum of product volumes (cm3).
+photos_mean,numeric,Product,common,Average number of product photos.
+name_length_mean,numeric,Product,common,Average product-name length (characters).
+description_length_mean,numeric,Product,common,Average product-description length (characters).
+product_info_missing,numeric,Product,common,Any item lacks catalogue information.
+platform_hist_dissat_rate,numeric,platform_history,common,Platform-wide share of Dissatisfied among reviews answered before this handoff.
+platform_hist_dissat_rate_30d,numeric,platform_history,common,"Same, restricted to reviews answered in the 30 days before this handoff."
+platform_hist_late_delivery_rate_30d,numeric,platform_history,common,Share of orders delivered late among deliveries in the previous 30 days.
+seller_hist_n_labeled,numeric,seller_history,common,Reviews of the seller's earlier orders already answered at handoff.
+seller_hist_dissat_rate,numeric,seller_history,common,Seller's Dissatisfied rate on those reviews (shrunk toward the platform rate).
+seller_hist_mean_score,numeric,seller_history,common,Seller's mean review score on those reviews (shrunk).
+seller_hist_n_labeled_90d,numeric,seller_history,common,"Same count, last 90 days only."
+seller_hist_dissat_rate_90d,numeric,seller_history,common,Seller's Dissatisfied rate over the last 90 days (shrunk).
+seller_hist_n_delivered,numeric,seller_history,common,Seller's orders already delivered at handoff.
+seller_hist_late_delivery_rate,numeric,seller_history,common,Share of the seller's delivered orders that arrived late (shrunk).
+seller_hist_late_delivery_rate_90d,numeric,seller_history,common,"Same, last 90 days (shrunk)."
+seller_hist_n_handoffs,numeric,seller_history,common,Prior valid seller dispatch events with known shipping deadlines used in the dispatch ledger.
+seller_hist_late_handoff_rate,numeric,seller_history,common,Share of the seller's handoffs after the shipping limit (shrunk).
+seller_hist_mean_handoff_days,numeric,seller_history,common,Seller's mean days from purchase to handoff (shrunk).
+category_hist_n_labeled,numeric,category_history,common,Answered reviews for this product category before handoff.
+category_hist_dissat_rate,numeric,category_history,common,Category Dissatisfied rate (shrunk).
+category_hist_dissat_rate_90d,numeric,category_history,common,"Category Dissatisfied rate, last 90 days (shrunk)."
+state_hist_dissat_rate,numeric,state_history,common,Destination-state Dissatisfied rate (shrunk).
+state_hist_dissat_rate_90d,numeric,state_history,common,"Destination-state Dissatisfied rate, last 90 days (shrunk)."
+state_hist_late_delivery_rate_90d,numeric,state_history,common,"Destination-state late-delivery rate, last 90 days (shrunk)."
+customer_prior_count,numeric,customer_history,extension,"Count of earlier purchases for this customer, excluding the current order."
+customer_returning,numeric,customer_history,extension,1 if a previous purchase is known.
+customer_recency_days,numeric,customer_history,extension,Elapsed days since the latest previous purchase. Missing without purchase history.
+customer_prior_rating_mean,numeric,customer_history,extension,Mean stars from known eligible reviews of previous orders. Missing without rated history.
+customer_prior_low_rate,numeric,customer_history,extension,Fraction of those known reviews with one or two stars. Missing without rated history.
+customer_prior_rated_count,numeric,customer_history,extension,Count of previously answered eligible reviews of other orders for this customer.

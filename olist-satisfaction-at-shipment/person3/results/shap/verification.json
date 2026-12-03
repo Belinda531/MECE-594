@@ -1,0 +1,17 @@
+{
+  "n": 768,
+  "seed": 594,
+  "shape": [
+    768,
+    3,
+    57
+  ],
+  "native_classes": [
+    0,
+    1,
+    2
+  ],
+  "max_raw_score_error": 6.217248937900877e-15,
+  "max_probability_error": 1.6653345369377348e-15,
+  "sample_id_sha256": "c3b18f1a32c7fc24c5d6ead0f9d54b0dbdf276dda4616bce77bb1a188bad240c"
+}

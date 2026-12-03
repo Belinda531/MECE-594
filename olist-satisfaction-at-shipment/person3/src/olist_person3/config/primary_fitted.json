@@ -1,0 +1,76 @@
+{
+  "backend": "LightGBM",
+  "version": "4.7.0",
+  "classes": [
+    0,
+    1,
+    2
+  ],
+  "estimator": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.08,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 500,
+    "n_jobs": 4,
+    "num_leaves": 15,
+    "objective": "multiclass",
+    "random_state": 594,
+    "reg_alpha": 0.0,
+    "reg_lambda": 3.0,
+    "subsample": 0.9,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 1,
+    "num_class": 3,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "booster": {
+    "boosting_type": "gbdt",
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.08,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "num_leaves": 15,
+    "random_state": 594,
+    "reg_alpha": 0.0,
+    "reg_lambda": 3.0,
+    "subsample": 0.9,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1,
+    "objective": "multiclass",
+    "num_class": 3,
+    "metric": [
+      "multiclass"
+    ],
+    "num_threads": 4,
+    "num_iterations": 500,
+    "categorical_column": [
+      15,
+      16,
+      17,
+      18,
+      28
+    ]
+  },
+  "trees": 1500,
+  "iterations": 500,
+  "categorical_features": [
+    "customer_state",
+    "seller_state",
+    "customer_region",
+    "seller_region",
+    "product_category"
+  ]
+}

@@ -1,0 +1,11 @@
+model,split,region,n,dissatisfied,neutral,satisfied,macro_f1,dissatisfied_recall,contacted,identified,contact_precision,small_positive_support
+catboost-unweighted,historical_holdout,Central-West,735,81,52,602,0.3463546253538672,0.08641975308641975,86,22,0.2558139534883721,False
+catboost-unweighted,historical_holdout,North,209,17,16,176,0.3697037870266217,0.11764705882352941,46,7,0.15217391304347827,True
+catboost-unweighted,historical_holdout,Northeast,1152,133,80,939,0.3357805635915568,0.06015037593984962,189,43,0.2275132275132275,False
+catboost-unweighted,historical_holdout,South,1692,129,121,1442,0.34709926116286544,0.06976744186046512,131,29,0.22137404580152673,False
+catboost-unweighted,historical_holdout,Southeast,9129,920,640,7569,0.34660888112886806,0.075,840,240,0.2857142857142857,False
+lightgbm-balanced / inner-rounds,historical_holdout,Central-West,735,81,52,602,0.43305956813065816,0.37037037037037035,83,21,0.25301204819277107,False
+lightgbm-balanced / inner-rounds,historical_holdout,North,209,17,16,176,0.37914482801942606,0.5294117647058824,27,4,0.14814814814814814,True
+lightgbm-balanced / inner-rounds,historical_holdout,Northeast,1152,133,80,939,0.3719437282340099,0.41353383458646614,164,32,0.1951219512195122,False
+lightgbm-balanced / inner-rounds,historical_holdout,South,1692,129,121,1442,0.40258806695487914,0.3178294573643411,121,28,0.23140495867768596,False
+lightgbm-balanced / inner-rounds,historical_holdout,Southeast,9129,920,640,7569,0.39033566642424206,0.3184782608695652,897,218,0.24303232998885171,False

@@ -1,0 +1,8 @@
+{
+  "sample_orders": 32,
+  "historical_fields": 26,
+  "max_absolute_error": 1.1546319456101628e-14,
+  "unobserved_values_match": true,
+  "holdout_with_previous_purchase": 510,
+  "holdout_with_previous_rating": 354
+}

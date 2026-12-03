@@ -1,0 +1,246 @@
+{
+  "Majority Class": {
+    "model": "Majority Class",
+    "family": "baseline",
+    "fit_seconds": 0.00813919999927748,
+    "shared_preprocessing_seconds": 1.1892165999997815,
+    "params": {
+      "constant": null,
+      "random_state": null,
+      "strategy": "most_frequent"
+    },
+    "model_sha256": "c3a30687f88c87c61d7ca86d88137a67f3eb41affd5cf7549f2e4ac1a18516bd",
+    "predictions_sha256": "143edf87235a96bff71891fa0c937f2b6ea31476190fc7ddb4e90c7301259b36"
+  },
+  "Unweighted Logistic Regression": {
+    "model": "Unweighted Logistic Regression",
+    "family": "baseline",
+    "fit_seconds": 2.1468681000005745,
+    "shared_preprocessing_seconds": 1.1892165999997815,
+    "params": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 2000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "model_sha256": "9f739607375adf17aa7af49cf5046f6701b445935101b521b62b0ff68ab33aa6",
+    "predictions_sha256": "08e98195d25fd4a4793d2b17b6e6930a1f820d482931be54fefcb72cae26fd45"
+  },
+  "Weighted Logistic Regression": {
+    "model": "Weighted Logistic Regression",
+    "family": "baseline",
+    "fit_seconds": 2.7126704000002064,
+    "shared_preprocessing_seconds": 1.1892165999997815,
+    "params": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 2000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": null,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "model_sha256": "1a7881ad770d01c3dd10d6b8c991ef617fba7e9936dae597c42e57b1a02fa8c1",
+    "predictions_sha256": "b8d9116aa7a9eea4bdd4b0371ee863dfa63cfaace221a26b694935f067b710b8"
+  },
+  "Unweighted Shallow Decision Tree": {
+    "model": "Unweighted Shallow Decision Tree",
+    "family": "baseline",
+    "fit_seconds": 0.9427471999988484,
+    "shared_preprocessing_seconds": 1.1892165999997815,
+    "params": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 4,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "model_sha256": "1102946e8664f00a83870d07ceb78dc11aa34e2ae10f4972867187a2de17229c",
+    "predictions_sha256": "154c274243529cb9c9647ffd3f93e9ce0dc164818c014fdb809605684752acc5"
+  },
+  "Weighted Shallow Decision Tree": {
+    "model": "Weighted Shallow Decision Tree",
+    "family": "baseline",
+    "fit_seconds": 0.9306968000018969,
+    "shared_preprocessing_seconds": 1.1892165999997815,
+    "params": {
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": 4,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "model_sha256": "3b8581b3a3313eecfa424a8d574d1c1c6572541d1236e62dbf96a6984336bd44",
+    "predictions_sha256": "99d987043924e713e506f80fe86d5586cbedf1c746d208e2af1d8131a1cddabb"
+  },
+  "Random Forest": {
+    "model": "Random Forest",
+    "family": "baseline",
+    "fit_seconds": 6.85304460000043,
+    "shared_preprocessing_seconds": 1.1892165999997815,
+    "params": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "model_sha256": "9ae368bfd34a501d3fbf234e576418f675f8f2ede92e1faff4f76e97d2153f39",
+    "predictions_sha256": "0ef09d34c042484a9c88465f653f213b82c5a7eaeec90a2184b271cf6a768231"
+  },
+  "catboost-unweighted": {
+    "model": "catboost-unweighted",
+    "family": "advanced",
+    "trial": 1,
+    "params": {
+      "learning_rate": 0.0744483689155252,
+      "subsample": 0.810621073157225,
+      "depth": 5,
+      "l2_leaf_reg": 3.5843241324340243,
+      "iterations": 120
+    },
+    "fit_seconds": 4.763211699999374,
+    "best_rounds": 118,
+    "weighting": "unweighted",
+    "sampler_seed": 595,
+    "model_sha256": "1591b3f99894a7b9f5ebfae8b96b678110705474ea1940dc6449ffee0a9a12d9",
+    "predictions_sha256": "98b56f0a0fca246ce3fe224e1708708740fdbab7e080f01b09d53503d171f70b"
+  },
+  "catboost-balanced": {
+    "model": "catboost-balanced",
+    "family": "advanced",
+    "trial": 2,
+    "params": {
+      "learning_rate": 0.11823217148267351,
+      "subsample": 0.749685081677748,
+      "depth": 6,
+      "l2_leaf_reg": 4.907196380659296,
+      "iterations": 120
+    },
+    "fit_seconds": 5.844865299997764,
+    "best_rounds": 115,
+    "weighting": "balanced",
+    "sampler_seed": 596,
+    "model_sha256": "87800d5f799be823c5defa3de8556fc43eb3938ed7c9ee02bda1e3fb416d217e",
+    "predictions_sha256": "b340658e658148e6e13c4270e3116af74a37a0545df5db041ec36d5e639d8231"
+  },
+  "lightgbm-unweighted": {
+    "model": "lightgbm-unweighted",
+    "family": "advanced",
+    "trial": 4,
+    "params": {
+      "learning_rate": 0.030063153321332102,
+      "subsample": 0.7854587506245014,
+      "num_leaves": 21,
+      "reg_lambda": 0.4573430778468514,
+      "n_estimators": 120
+    },
+    "fit_seconds": 3.2522719000007783,
+    "best_rounds": 120,
+    "weighting": "unweighted",
+    "sampler_seed": 598,
+    "model_sha256": "7e5d09a50525f74a759d69981ba070c111bf860fc4013753244c29131afc3d2e",
+    "predictions_sha256": "1babffff20e60f9a797ef9b12d8b5ea0cd9e8aca0d6d288c9dd0154e10a890b0"
+  },
+  "lightgbm-balanced": {
+    "model": "lightgbm-balanced",
+    "family": "advanced",
+    "trial": 0,
+    "params": {
+      "learning_rate": 0.08,
+      "subsample": 0.9,
+      "num_leaves": 15,
+      "reg_lambda": 3.0,
+      "n_estimators": 120
+    },
+    "fit_seconds": 3.0276584000021103,
+    "best_rounds": 118,
+    "weighting": "balanced",
+    "sampler_seed": 594,
+    "model_sha256": "e2cbcf876476e23a6d418aa1be471b5854c1c251ca07676fcf7c00d5d84186c9",
+    "predictions_sha256": "fc400d719557013fca76d8f50873c246149454f1d865e1f9d771c01128f145bc"
+  },
+  "xgboost-unweighted": {
+    "model": "xgboost-unweighted",
+    "family": "advanced",
+    "trial": 0,
+    "params": {
+      "learning_rate": 0.08,
+      "subsample": 0.9,
+      "max_depth": 4,
+      "reg_lambda": 3.0,
+      "n_estimators": 120
+    },
+    "fit_seconds": 5.096439500000997,
+    "best_rounds": 120,
+    "weighting": "unweighted",
+    "sampler_seed": 594,
+    "model_sha256": "40ec6800a069caf0aedad12a9d4b9bb0cfd75cb44d74480a4ac209737ff2215e",
+    "predictions_sha256": "b2bf2f17aef11e09ae31928c490149199a4f01bf0cd6afe9132280c89e9d185c"
+  },
+  "xgboost-balanced": {
+    "model": "xgboost-balanced",
+    "family": "advanced",
+    "trial": 1,
+    "params": {
+      "learning_rate": 0.0744483689155252,
+      "subsample": 0.810621073157225,
+      "max_depth": 5,
+      "reg_lambda": 3.5843241324340243,
+      "n_estimators": 120
+    },
+    "fit_seconds": 6.4847244000011415,
+    "best_rounds": 120,
+    "weighting": "balanced",
+    "sampler_seed": 595,
+    "model_sha256": "40b920b3f32f7d35e07da434f33426840f30432a86dd6e8cd473a790a6ae08e6",
+    "predictions_sha256": "4580f305d30f83128f72b29a5eeda1bfeb15ae59b5d7aa9f97bbaceda2b1421e"
+  }
+}

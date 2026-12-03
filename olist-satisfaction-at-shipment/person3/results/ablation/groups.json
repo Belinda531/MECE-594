@@ -1,0 +1,96 @@
+{
+  "Order and monetary": [
+    "n_items",
+    "n_distinct_products",
+    "n_sellers",
+    "multi_seller",
+    "total_price",
+    "total_freight",
+    "freight_ratio",
+    "max_item_price",
+    "mean_item_price"
+  ],
+  "Product attributes": [
+    "product_category",
+    "n_categories",
+    "total_weight_g",
+    "total_volume_cm3",
+    "photos_mean",
+    "name_length_mean",
+    "description_length_mean",
+    "product_info_missing"
+  ],
+  "Timing and promises": [
+    "purchase_hour",
+    "purchase_dow",
+    "purchase_month",
+    "is_weekend",
+    "is_black_friday_week",
+    "promised_days",
+    "shipping_limit_slack_days",
+    "approval_lag_hours",
+    "approval_known_at_handoff",
+    "handoff_days",
+    "days_left_after_handoff",
+    "handoff_vs_limit_days",
+    "seller_late_handoff"
+  ],
+  "Geography": [
+    "same_state",
+    "same_region",
+    "customer_state",
+    "seller_state",
+    "customer_region",
+    "seller_region"
+  ],
+  "All histories": [
+    "platform_hist_dissat_rate",
+    "platform_hist_dissat_rate_30d",
+    "platform_hist_late_delivery_rate_30d",
+    "seller_hist_n_labeled",
+    "seller_hist_dissat_rate",
+    "seller_hist_mean_score",
+    "seller_hist_n_labeled_90d",
+    "seller_hist_dissat_rate_90d",
+    "seller_hist_n_delivered",
+    "seller_hist_late_delivery_rate",
+    "seller_hist_late_delivery_rate_90d",
+    "seller_hist_n_handoffs",
+    "seller_hist_late_handoff_rate",
+    "seller_hist_mean_handoff_days",
+    "category_hist_n_labeled",
+    "category_hist_dissat_rate",
+    "category_hist_dissat_rate_90d",
+    "state_hist_dissat_rate",
+    "state_hist_dissat_rate_90d",
+    "state_hist_late_delivery_rate_90d"
+  ],
+  "Seller history": [
+    "seller_hist_n_labeled",
+    "seller_hist_dissat_rate",
+    "seller_hist_mean_score",
+    "seller_hist_n_labeled_90d",
+    "seller_hist_dissat_rate_90d",
+    "seller_hist_n_delivered",
+    "seller_hist_late_delivery_rate",
+    "seller_hist_late_delivery_rate_90d",
+    "seller_hist_n_handoffs",
+    "seller_hist_late_handoff_rate",
+    "seller_hist_mean_handoff_days"
+  ],
+  "Category history": [
+    "category_hist_n_labeled",
+    "category_hist_dissat_rate",
+    "category_hist_dissat_rate_90d"
+  ],
+  "State history": [
+    "state_hist_dissat_rate",
+    "state_hist_dissat_rate_90d",
+    "state_hist_late_delivery_rate_90d"
+  ],
+  "Platform history": [
+    "platform_hist_dissat_rate",
+    "platform_hist_dissat_rate_30d",
+    "platform_hist_late_delivery_rate_30d"
+  ]
+}

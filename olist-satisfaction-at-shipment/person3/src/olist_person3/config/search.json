@@ -1,0 +1,11 @@
+{
+  "gap_days": 0, "customer_history": false, "expected_counts": [75070, 4107, 12917],
+  "features": 56, "seed": 594, "threads": 4, "trials_per_variant": 5,
+  "max_rounds": 120, "patience": 15, "tpe_startup_trials": 2,
+  "reference": {"learning_rate": 0.08, "subsample": 0.9, "depth": 4, "leaves": 15, "regularization": 3.0},
+  "early_stopping_metric": "unweighted validation multiclass log loss",
+  "selection": ["validation macro_f1 descending","dissatisfied_average_precision descending","earliest trial for remaining trial ties"],
+  "cutoffs_local": ["2018-06-01","2018-07-01"], "timezone": "America/Sao_Paulo",
+  "history": "corrected admissible event ledgers, live updates strictly before each handoff",
+  "scope": "Person 3 development freeze on the authoritative Phase 3B release"
+}

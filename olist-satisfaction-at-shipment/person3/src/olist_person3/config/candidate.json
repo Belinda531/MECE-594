@@ -1,0 +1,47 @@
+{
+  "status": "proposed for team review",
+  "historical": "as supplied, purchase periods",
+  "timezone": "America/Sao_Paulo",
+  "training_freeze": "2018-06-01",
+  "selection_freeze": "2018-07-01",
+  "benchmark_end_exclusive": "2018-09-01",
+  "maturation_days": [
+    0,
+    14
+  ],
+  "withhold_by_default": [
+    "distance_km",
+    "payment_total",
+    "payment_gap",
+    "max_installments",
+    "n_payment_records",
+    "uses_voucher",
+    "uses_multiple_payment_types",
+    "payment_type_main",
+    "customer_prior_orders",
+    "handoff_before_purchase"
+  ],
+  "optional_customer_history": [
+    "customer_prior_count",
+    "customer_returning",
+    "customer_recency_days",
+    "customer_prior_rating_mean",
+    "customer_prior_low_rate",
+    "customer_prior_rated_count"
+  ],
+  "advanced_variants": {
+    "catboost": [
+      "unweighted",
+      "balanced"
+    ],
+    "lightgbm": [
+      "unweighted",
+      "balanced"
+    ],
+    "xgboost": [
+      "unweighted",
+      "balanced"
+    ]
+  },
+  "development_only": true
+}

@@ -1,0 +1,85 @@
+model,split,actual,Dissatisfied,Neutral,Satisfied
+Majority Class,historical_holdout,Dissatisfied,0,0,1280
+Majority Class,historical_holdout,Neutral,0,0,909
+Majority Class,historical_holdout,Satisfied,0,0,10728
+Majority Class,development_validation,Dissatisfied,0,0,395
+Majority Class,development_validation,Neutral,0,0,269
+Majority Class,development_validation,Satisfied,0,0,3443
+Unweighted Logistic Regression,historical_holdout,Dissatisfied,62,0,1218
+Unweighted Logistic Regression,historical_holdout,Neutral,26,0,883
+Unweighted Logistic Regression,historical_holdout,Satisfied,77,0,10651
+Unweighted Logistic Regression,development_validation,Dissatisfied,16,0,379
+Unweighted Logistic Regression,development_validation,Neutral,5,0,264
+Unweighted Logistic Regression,development_validation,Satisfied,28,0,3415
+Weighted Logistic Regression,historical_holdout,Dissatisfied,459,153,668
+Weighted Logistic Regression,historical_holdout,Neutral,219,104,586
+Weighted Logistic Regression,historical_holdout,Satisfied,1861,1052,7815
+Weighted Logistic Regression,development_validation,Dissatisfied,139,47,209
+Weighted Logistic Regression,development_validation,Neutral,70,26,173
+Weighted Logistic Regression,development_validation,Satisfied,495,330,2618
+Unweighted Shallow Decision Tree,historical_holdout,Dissatisfied,112,0,1168
+Unweighted Shallow Decision Tree,historical_holdout,Neutral,32,0,877
+Unweighted Shallow Decision Tree,historical_holdout,Satisfied,91,0,10637
+Unweighted Shallow Decision Tree,development_validation,Dissatisfied,27,0,368
+Unweighted Shallow Decision Tree,development_validation,Neutral,5,0,264
+Unweighted Shallow Decision Tree,development_validation,Satisfied,37,0,3406
+Weighted Shallow Decision Tree,historical_holdout,Dissatisfied,441,262,577
+Weighted Shallow Decision Tree,historical_holdout,Neutral,228,193,488
+Weighted Shallow Decision Tree,historical_holdout,Satisfied,1768,1920,7040
+Weighted Shallow Decision Tree,development_validation,Dissatisfied,178,87,130
+Weighted Shallow Decision Tree,development_validation,Neutral,65,52,152
+Weighted Shallow Decision Tree,development_validation,Satisfied,576,831,2036
+Random Forest,historical_holdout,Dissatisfied,93,0,1187
+Random Forest,historical_holdout,Neutral,24,0,885
+Random Forest,historical_holdout,Satisfied,79,0,10649
+Random Forest,development_validation,Dissatisfied,31,2,362
+Random Forest,development_validation,Neutral,7,0,262
+Random Forest,development_validation,Satisfied,47,0,3396
+catboost-unweighted,historical_holdout,Dissatisfied,95,0,1185
+catboost-unweighted,historical_holdout,Neutral,24,0,885
+catboost-unweighted,historical_holdout,Satisfied,69,0,10659
+catboost-unweighted,development_validation,Dissatisfied,31,0,364
+catboost-unweighted,development_validation,Neutral,7,0,262
+catboost-unweighted,development_validation,Satisfied,41,0,3402
+catboost-balanced,historical_holdout,Dissatisfied,491,156,633
+catboost-balanced,historical_holdout,Neutral,227,134,548
+catboost-balanced,historical_holdout,Satisfied,1828,1320,7580
+catboost-balanced,development_validation,Dissatisfied,158,51,186
+catboost-balanced,development_validation,Neutral,72,43,154
+catboost-balanced,development_validation,Satisfied,509,433,2501
+lightgbm-unweighted,historical_holdout,Dissatisfied,80,0,1200
+lightgbm-unweighted,historical_holdout,Neutral,22,0,887
+lightgbm-unweighted,historical_holdout,Satisfied,55,0,10673
+lightgbm-unweighted,development_validation,Dissatisfied,29,0,366
+lightgbm-unweighted,development_validation,Neutral,6,0,263
+lightgbm-unweighted,development_validation,Satisfied,35,0,3408
+lightgbm-balanced,historical_holdout,Dissatisfied,525,118,637
+lightgbm-balanced,historical_holdout,Neutral,243,118,548
+lightgbm-balanced,historical_holdout,Satisfied,2050,948,7730
+lightgbm-balanced,development_validation,Dissatisfied,147,49,199
+lightgbm-balanced,development_validation,Neutral,64,34,171
+lightgbm-balanced,development_validation,Satisfied,452,398,2593
+xgboost-unweighted,historical_holdout,Dissatisfied,76,0,1204
+xgboost-unweighted,historical_holdout,Neutral,19,0,890
+xgboost-unweighted,historical_holdout,Satisfied,54,0,10674
+xgboost-unweighted,development_validation,Dissatisfied,27,0,368
+xgboost-unweighted,development_validation,Neutral,6,0,263
+xgboost-unweighted,development_validation,Satisfied,34,0,3409
+xgboost-balanced,historical_holdout,Dissatisfied,454,108,718
+xgboost-balanced,historical_holdout,Neutral,207,112,590
+xgboost-balanced,historical_holdout,Satisfied,1785,831,8112
+xgboost-balanced,development_validation,Dissatisfied,138,53,204
+xgboost-balanced,development_validation,Neutral,58,38,173
+xgboost-balanced,development_validation,Satisfied,401,415,2627
+lightgbm-balanced / inner-rounds,historical_holdout,Dissatisfied,428,126,726
+lightgbm-balanced / inner-rounds,historical_holdout,Neutral,190,115,604
+lightgbm-balanced / inner-rounds,historical_holdout,Satisfied,1542,861,8325
+lightgbm-balanced / inner-rounds,development_validation,Dissatisfied,119,45,231
+lightgbm-balanced / inner-rounds,development_validation,Neutral,45,25,199
+lightgbm-balanced / inner-rounds,development_validation,Satisfied,285,343,2815
+Weighted Logistic Regression / customer-history,historical_holdout,Dissatisfied,463,166,651
+Weighted Logistic Regression / customer-history,historical_holdout,Neutral,219,114,576
+Weighted Logistic Regression / customer-history,historical_holdout,Satisfied,1844,1132,7752
+Weighted Logistic Regression / customer-history,development_validation,Dissatisfied,139,48,208
+Weighted Logistic Regression / customer-history,development_validation,Neutral,70,31,168
+Weighted Logistic Regression / customer-history,development_validation,Satisfied,494,348,2601

@@ -1,0 +1,399 @@
+{
+  "config": {
+    "gap_days": 0,
+    "customer_history": false,
+    "expected_counts": [
+      75070,
+      4107,
+      12917
+    ],
+    "features": 56,
+    "seed": 594,
+    "threads": 4,
+    "trials_per_variant": 5,
+    "max_rounds": 120,
+    "patience": 15,
+    "tpe_startup_trials": 2,
+    "reference": {
+      "learning_rate": 0.08,
+      "subsample": 0.9,
+      "depth": 4,
+      "leaves": 15,
+      "regularization": 3.0
+    },
+    "early_stopping_metric": "unweighted validation multiclass log loss",
+    "selection": [
+      "validation macro_f1 descending",
+      "dissatisfied_average_precision descending",
+      "earliest trial for remaining trial ties"
+    ],
+    "cutoffs_local": [
+      "2018-06-01",
+      "2018-07-01"
+    ],
+    "timezone": "America/Sao_Paulo",
+    "history": "corrected admissible event ledgers, live updates strictly before each handoff",
+    "scope": "Person 3 development freeze on the authoritative Phase 3B release"
+  },
+  "cohorts": {
+    "train": {
+      "rows": 75070,
+      "ids_sha256": "695bce65018976fd2da4cbdcaa2a25e5bc78a16bb27789b04d423a90588b1cba",
+      "classes": {
+        "0": 10527,
+        "1": 6424,
+        "2": 58119
+      },
+      "values_sha256": "7a9660bec3abc7b5b4d489c9f40cc71370a3ef2ff802b4e150ba21603144400e"
+    },
+    "val": {
+      "rows": 4107,
+      "ids_sha256": "4d5d7da7100aeed224b755fb3b52d08558f8a813985ff5ffbf99d9f73cac7bcf",
+      "classes": {
+        "0": 395,
+        "1": 269,
+        "2": 3443
+      },
+      "values_sha256": "44701f62a5421224bf562d58f0a6e2f4b3b8fd693e00af50a9fd6e5b4196427c"
+    }
+  },
+  "reserved": {
+    "n": 12917,
+    "sorted_release_order_set_sha256": "601bf3737a4e934f39027fe1e0b24950b41a2b5dcf50d3ecea7c95970aba3661",
+    "class_counts": {
+      "0": 1280,
+      "1": 909,
+      "2": 10728
+    },
+    "dissatisfied_fraction": 0.09909421692343423,
+    "time_range": {
+      "purchase_ts": [
+        "2018-05-31 15:39:15",
+        "2018-08-29 15:00:37"
+      ],
+      "carrier_handoff_ts": [
+        "2018-07-02 06:19:00",
+        "2018-08-30 14:58:00"
+      ],
+      "review_answer_ts": [
+        "2018-07-04 19:28:46",
+        "2018-10-29 12:27:35"
+      ]
+    }
+  },
+  "feature_order": [
+    "purchase_hour",
+    "purchase_dow",
+    "purchase_month",
+    "is_weekend",
+    "is_black_friday_week",
+    "promised_days",
+    "shipping_limit_slack_days",
+    "approval_lag_hours",
+    "approval_known_at_handoff",
+    "handoff_days",
+    "days_left_after_handoff",
+    "handoff_vs_limit_days",
+    "seller_late_handoff",
+    "same_state",
+    "same_region",
+    "customer_state",
+    "seller_state",
+    "customer_region",
+    "seller_region",
+    "n_items",
+    "n_distinct_products",
+    "n_sellers",
+    "multi_seller",
+    "total_price",
+    "total_freight",
+    "freight_ratio",
+    "max_item_price",
+    "mean_item_price",
+    "product_category",
+    "n_categories",
+    "total_weight_g",
+    "total_volume_cm3",
+    "photos_mean",
+    "name_length_mean",
+    "description_length_mean",
+    "product_info_missing",
+    "platform_hist_dissat_rate",
+    "platform_hist_dissat_rate_30d",
+    "platform_hist_late_delivery_rate_30d",
+    "seller_hist_n_labeled",
+    "seller_hist_dissat_rate",
+    "seller_hist_mean_score",
+    "seller_hist_n_labeled_90d",
+    "seller_hist_dissat_rate_90d",
+    "seller_hist_n_delivered",
+    "seller_hist_late_delivery_rate",
+    "seller_hist_late_delivery_rate_90d",
+    "seller_hist_n_handoffs",
+    "seller_hist_late_handoff_rate",
+    "seller_hist_mean_handoff_days",
+    "category_hist_n_labeled",
+    "category_hist_dissat_rate",
+    "category_hist_dissat_rate_90d",
+    "state_hist_dissat_rate",
+    "state_hist_dissat_rate_90d",
+    "state_hist_late_delivery_rate_90d"
+  ],
+  "handoff_manifest_sha256": "7d95f294d5966cdd393ac627509941590194079c62430b699bb952c7aab2da02",
+  "registry": {
+    "purchase_hour": {
+      "type": "numeric",
+      "group": "calendar"
+    },
+    "purchase_dow": {
+      "type": "numeric",
+      "group": "calendar"
+    },
+    "purchase_month": {
+      "type": "numeric",
+      "group": "calendar"
+    },
+    "is_weekend": {
+      "type": "numeric",
+      "group": "calendar"
+    },
+    "is_black_friday_week": {
+      "type": "numeric",
+      "group": "calendar"
+    },
+    "promised_days": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "shipping_limit_slack_days": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "approval_lag_hours": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "approval_known_at_handoff": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "handoff_days": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "days_left_after_handoff": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "handoff_vs_limit_days": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "seller_late_handoff": {
+      "type": "numeric",
+      "group": "Time and logistics"
+    },
+    "same_state": {
+      "type": "numeric",
+      "group": "Geography"
+    },
+    "same_region": {
+      "type": "numeric",
+      "group": "Geography"
+    },
+    "customer_state": {
+      "type": "categorical",
+      "group": "Geography"
+    },
+    "seller_state": {
+      "type": "categorical",
+      "group": "Geography"
+    },
+    "customer_region": {
+      "type": "categorical",
+      "group": "Geography"
+    },
+    "seller_region": {
+      "type": "categorical",
+      "group": "Geography"
+    },
+    "n_items": {
+      "type": "numeric",
+      "group": "order_complexity"
+    },
+    "n_distinct_products": {
+      "type": "numeric",
+      "group": "order_complexity"
+    },
+    "n_sellers": {
+      "type": "numeric",
+      "group": "order_complexity"
+    },
+    "multi_seller": {
+      "type": "numeric",
+      "group": "order_complexity"
+    },
+    "total_price": {
+      "type": "numeric",
+      "group": "Price and payment"
+    },
+    "total_freight": {
+      "type": "numeric",
+      "group": "Price and payment"
+    },
+    "freight_ratio": {
+      "type": "numeric",
+      "group": "Price and payment"
+    },
+    "max_item_price": {
+      "type": "numeric",
+      "group": "Price and payment"
+    },
+    "mean_item_price": {
+      "type": "numeric",
+      "group": "Price and payment"
+    },
+    "product_category": {
+      "type": "categorical",
+      "group": "Product"
+    },
+    "n_categories": {
+      "type": "numeric",
+      "group": "Product"
+    },
+    "total_weight_g": {
+      "type": "numeric",
+      "group": "Product"
+    },
+    "total_volume_cm3": {
+      "type": "numeric",
+      "group": "Product"
+    },
+    "photos_mean": {
+      "type": "numeric",
+      "group": "Product"
+    },
+    "name_length_mean": {
+      "type": "numeric",
+      "group": "Product"
+    },
+    "description_length_mean": {
+      "type": "numeric",
+      "group": "Product"
+    },
+    "product_info_missing": {
+      "type": "numeric",
+      "group": "Product"
+    },
+    "platform_hist_dissat_rate": {
+      "type": "numeric",
+      "group": "platform_history"
+    },
+    "platform_hist_dissat_rate_30d": {
+      "type": "numeric",
+      "group": "platform_history"
+    },
+    "platform_hist_late_delivery_rate_30d": {
+      "type": "numeric",
+      "group": "platform_history"
+    },
+    "seller_hist_n_labeled": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_dissat_rate": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_mean_score": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_n_labeled_90d": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_dissat_rate_90d": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_n_delivered": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_late_delivery_rate": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_late_delivery_rate_90d": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_n_handoffs": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_late_handoff_rate": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "seller_hist_mean_handoff_days": {
+      "type": "numeric",
+      "group": "seller_history"
+    },
+    "category_hist_n_labeled": {
+      "type": "numeric",
+      "group": "category_history"
+    },
+    "category_hist_dissat_rate": {
+      "type": "numeric",
+      "group": "category_history"
+    },
+    "category_hist_dissat_rate_90d": {
+      "type": "numeric",
+      "group": "category_history"
+    },
+    "state_hist_dissat_rate": {
+      "type": "numeric",
+      "group": "state_history"
+    },
+    "state_hist_dissat_rate_90d": {
+      "type": "numeric",
+      "group": "state_history"
+    },
+    "state_hist_late_delivery_rate_90d": {
+      "type": "numeric",
+      "group": "state_history"
+    },
+    "customer_prior_count": {
+      "type": "numeric",
+      "group": "customer_history",
+      "available_at": "customer_purchase_known_at"
+    },
+    "customer_returning": {
+      "type": "numeric",
+      "group": "customer_history",
+      "available_at": "customer_purchase_known_at"
+    },
+    "customer_recency_days": {
+      "type": "numeric",
+      "group": "customer_history",
+      "available_at": "customer_purchase_known_at"
+    },
+    "customer_prior_rating_mean": {
+      "type": "numeric",
+      "group": "customer_history",
+      "available_at": "customer_rating_known_at"
+    },
+    "customer_prior_low_rate": {
+      "type": "numeric",
+      "group": "customer_history",
+      "available_at": "customer_rating_known_at"
+    },
+    "customer_prior_rated_count": {
+      "type": "numeric",
+      "group": "customer_history",
+      "available_at": "customer_rating_known_at"
+    }
+  }
+}

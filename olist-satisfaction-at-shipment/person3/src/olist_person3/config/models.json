@@ -1,0 +1,374 @@
+{
+  "selected": {
+    "multiclass": "lightgbm-balanced / inner-rounds",
+    "conventional_baseline": "Weighted Logistic Regression / customer-history",
+    "risk": "lightgbm-balanced",
+    "outreach": "catboost-unweighted"
+  },
+  "candidates": {
+    "Majority Class": {
+      "base_model": "Majority Class",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": null,
+      "params": {
+        "constant": null,
+        "random_state": null,
+        "strategy": "most_frequent"
+      },
+      "model_path": "phase4_development/results/baselines/0/model.joblib",
+      "sha256": "c3a30687f88c87c61d7ca86d88137a67f3eb41affd5cf7549f2e4ac1a18516bd"
+    },
+    "Unweighted Logistic Regression": {
+      "base_model": "Unweighted Logistic Regression",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": null,
+      "params": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": null,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "model_path": "phase4_development/results/baselines/1/model.joblib",
+      "sha256": "9f739607375adf17aa7af49cf5046f6701b445935101b521b62b0ff68ab33aa6"
+    },
+    "Weighted Logistic Regression": {
+      "base_model": "Weighted Logistic Regression",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": null,
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": null,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "model_path": "phase4_development/results/baselines/2/model.joblib",
+      "sha256": "1a7881ad770d01c3dd10d6b8c991ef617fba7e9936dae597c42e57b1a02fa8c1"
+    },
+    "Unweighted Shallow Decision Tree": {
+      "base_model": "Unweighted Shallow Decision Tree",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": null,
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 4,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "model_path": "phase4_development/results/baselines/3/model.joblib",
+      "sha256": "1102946e8664f00a83870d07ceb78dc11aa34e2ae10f4972867187a2de17229c"
+    },
+    "Weighted Shallow Decision Tree": {
+      "base_model": "Weighted Shallow Decision Tree",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": null,
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 4,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "model_path": "phase4_development/results/baselines/4/model.joblib",
+      "sha256": "3b8581b3a3313eecfa424a8d574d1c1c6572541d1236e62dbf96a6984336bd44"
+    },
+    "Random Forest": {
+      "base_model": "Random Forest",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": null,
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "model_path": "phase4_development/results/baselines/5/model.joblib",
+      "sha256": "9ae368bfd34a501d3fbf234e576418f675f8f2ede92e1faff4f76e97d2153f39"
+    },
+    "catboost-unweighted": {
+      "base_model": "catboost-unweighted",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": 118,
+      "params": {
+        "learning_rate": 0.0744483689155252,
+        "subsample": 0.810621073157225,
+        "depth": 5,
+        "l2_leaf_reg": 3.5843241324340243,
+        "iterations": 120
+      },
+      "model_path": "phase4_development/results/studies/catboost-unweighted/001/model.joblib",
+      "sha256": "1591b3f99894a7b9f5ebfae8b96b678110705474ea1940dc6449ffee0a9a12d9"
+    },
+    "catboost-balanced": {
+      "base_model": "catboost-balanced",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": 115,
+      "params": {
+        "learning_rate": 0.11823217148267351,
+        "subsample": 0.749685081677748,
+        "depth": 6,
+        "l2_leaf_reg": 4.907196380659296,
+        "iterations": 120
+      },
+      "model_path": "phase4_development/results/studies/catboost-balanced/002/model.joblib",
+      "sha256": "87800d5f799be823c5defa3de8556fc43eb3938ed7c9ee02bda1e3fb416d217e"
+    },
+    "lightgbm-unweighted": {
+      "base_model": "lightgbm-unweighted",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": 120,
+      "params": {
+        "learning_rate": 0.030063153321332102,
+        "subsample": 0.7854587506245014,
+        "num_leaves": 21,
+        "reg_lambda": 0.4573430778468514,
+        "n_estimators": 120
+      },
+      "model_path": "phase4_development/results/studies/lightgbm-unweighted/004/model.joblib",
+      "sha256": "7e5d09a50525f74a759d69981ba070c111bf860fc4013753244c29131afc3d2e"
+    },
+    "lightgbm-balanced": {
+      "base_model": "lightgbm-balanced",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": 118,
+      "params": {
+        "learning_rate": 0.08,
+        "subsample": 0.9,
+        "num_leaves": 15,
+        "reg_lambda": 3.0,
+        "n_estimators": 120
+      },
+      "model_path": "phase4_development/results/studies/lightgbm-balanced/000/model.joblib",
+      "sha256": "e2cbcf876476e23a6d418aa1be471b5854c1c251ca07676fcf7c00d5d84186c9"
+    },
+    "xgboost-unweighted": {
+      "base_model": "xgboost-unweighted",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": 120,
+      "params": {
+        "learning_rate": 0.08,
+        "subsample": 0.9,
+        "max_depth": 4,
+        "reg_lambda": 3.0,
+        "n_estimators": 120
+      },
+      "model_path": "phase4_development/results/studies/xgboost-unweighted/000/model.joblib",
+      "sha256": "40ec6800a069caf0aedad12a9d4b9bb0cfd75cb44d74480a4ac209737ff2215e"
+    },
+    "xgboost-balanced": {
+      "base_model": "xgboost-balanced",
+      "variant": "phase4",
+      "feature_count": 56,
+      "rounds": 120,
+      "params": {
+        "learning_rate": 0.0744483689155252,
+        "subsample": 0.810621073157225,
+        "max_depth": 5,
+        "reg_lambda": 3.5843241324340243,
+        "n_estimators": 120
+      },
+      "model_path": "phase4_development/results/studies/xgboost-balanced/001/model.joblib",
+      "sha256": "40b920b3f32f7d35e07da434f33426840f30432a86dd6e8cd473a790a6ae08e6"
+    },
+    "xgboost-balanced / inner-rounds": {
+      "base_model": "xgboost-balanced",
+      "variant": "inner-rounds",
+      "feature_count": 56,
+      "rounds": 500,
+      "params": {
+        "learning_rate": 0.0744483689155252,
+        "subsample": 0.810621073157225,
+        "max_depth": 5,
+        "reg_lambda": 3.5843241324340243,
+        "n_estimators": 500
+      },
+      "model_path": "phase5a_refinement/fits/inner-rounds/xgboost-balanced/model.joblib",
+      "sha256": "09b24c6fabd7bf9be207b31d4db15692e69d7791d98b7b9e698b1b3acc490016"
+    },
+    "lightgbm-balanced / inner-rounds": {
+      "base_model": "lightgbm-balanced",
+      "variant": "inner-rounds",
+      "feature_count": 56,
+      "rounds": 500,
+      "params": {
+        "learning_rate": 0.08,
+        "subsample": 0.9,
+        "num_leaves": 15,
+        "reg_lambda": 3.0,
+        "n_estimators": 500
+      },
+      "model_path": "phase5a_refinement/fits/inner-rounds/lightgbm-balanced/model.joblib",
+      "sha256": "963dc6a252f01e1c6f73638551c93a43dbd7d205c550691c7fc7dc1d36050c60"
+    },
+    "catboost-balanced / inner-rounds": {
+      "base_model": "catboost-balanced",
+      "variant": "inner-rounds",
+      "feature_count": 56,
+      "rounds": 2,
+      "params": {
+        "learning_rate": 0.11823217148267351,
+        "subsample": 0.749685081677748,
+        "depth": 6,
+        "l2_leaf_reg": 4.907196380659296,
+        "iterations": 2
+      },
+      "model_path": "phase5a_refinement/fits/inner-rounds/catboost-balanced/model.joblib",
+      "sha256": "40c7eb4d0f0a58bd9c28b84b45b3e3ef00e7c1d6519896142738118bfa26245e"
+    },
+    "xgboost-balanced / customer-history": {
+      "base_model": "xgboost-balanced",
+      "variant": "customer-history",
+      "feature_count": 62,
+      "rounds": 120,
+      "params": {
+        "learning_rate": 0.0744483689155252,
+        "subsample": 0.810621073157225,
+        "max_depth": 5,
+        "reg_lambda": 3.5843241324340243,
+        "n_estimators": 120
+      },
+      "model_path": "phase5a_refinement/fits/customer-history/xgboost-balanced/model.joblib",
+      "sha256": "f5d66f23d6d1b1fb427f09dc227f0f10adcc2917dc8495aa2048e015719f6285"
+    },
+    "lightgbm-balanced / customer-history": {
+      "base_model": "lightgbm-balanced",
+      "variant": "customer-history",
+      "feature_count": 62,
+      "rounds": 118,
+      "params": {
+        "learning_rate": 0.08,
+        "subsample": 0.9,
+        "num_leaves": 15,
+        "reg_lambda": 3.0,
+        "n_estimators": 118
+      },
+      "model_path": "phase5a_refinement/fits/customer-history/lightgbm-balanced/model.joblib",
+      "sha256": "2a6e725a50b14fc183c3588c5b7a19318c5519bb7826df9ac371ad27ebcd282e"
+    },
+    "catboost-balanced / customer-history": {
+      "base_model": "catboost-balanced",
+      "variant": "customer-history",
+      "feature_count": 62,
+      "rounds": 115,
+      "params": {
+        "learning_rate": 0.11823217148267351,
+        "subsample": 0.749685081677748,
+        "depth": 6,
+        "l2_leaf_reg": 4.907196380659296,
+        "iterations": 115
+      },
+      "model_path": "phase5a_refinement/fits/customer-history/catboost-balanced/model.joblib",
+      "sha256": "9121e6cdb9751ce0b34e5434049c7e451f145985135167beb5e6bbe76c4631bc"
+    },
+    "Weighted Logistic Regression / customer-history": {
+      "base_model": "Weighted Logistic Regression",
+      "variant": "customer-history",
+      "feature_count": 62,
+      "rounds": null,
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 2000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": null,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "model_path": "phase5a_refinement/fits/customer-history/Weighted Logistic Regression/model.joblib",
+      "sha256": "6db159b17b5f5880d93b57999e20bb3eba1c324a1e7e6139018f0454bca5004d"
+    },
+    "Unweighted Shallow Decision Tree / customer-history": {
+      "base_model": "Unweighted Shallow Decision Tree",
+      "variant": "customer-history",
+      "feature_count": 62,
+      "rounds": null,
+      "params": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 4,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "model_path": "phase5a_refinement/fits/customer-history/Unweighted Shallow Decision Tree/model.joblib",
+      "sha256": "69bd193da40adc6e2b8dd9581a0df9a7f4fdf4803d6beb3c60f911c0d92d360b"
+    }
+  },
+  "protocol_sha256": "0fffec50032afe72a77114673e59322af36561fa863a6811ff742df51448911b"
+}

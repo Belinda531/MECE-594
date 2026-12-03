@@ -1,0 +1,16 @@
+# Modelling architecture and next steps
+
+The Person 3 component consumes Sina's authoritative release and original source tables, implements the corrected handoff protocol and trains or restores classifiers. The interface between data preparation and modelling is a named partition carrying an ordered feature frame, aligned labels and separate audit timestamps. The index identifies one order from the verified release. [Protocol](src/olist_person3/config/protocol.json) · [Model Card](../MODEL_CARD.md)
+
+| Stage | Implementation | Contract |
+|---|---|---|
+| Release and cohort | [Release reader](src/olist_person3/release.py), [protocols](src/olist_person3/protocols.py), [assembly](src/olist_person3/cohorts.py) | Match release keys, schema and earliest-review labels. Apply strict handoff and answer cutoffs. Fail on disjointness, timestamp, fingerprint or ambiguous transfer errors. |
+| Event availability | [Ledgers](src/olist_person3/ledgers.py), [prior events](src/olist_person3/history.py), [integration](src/olist_person3/integration.py) | Correct inadmissible historical events; apply strict prior-event queries. Transfer raw-derived values only when possible matches agree. Use the optional customer extension on matched populations. |
+| Development | [Training](src/olist_person3/training.py), [models](src/olist_person3/models.py), [tuning](src/olist_person3/tuning.py), [refinement](src/olist_person3/refine.py) | Belinda's six baselines and three booster families share eligible order sets. Fit baseline transformations, category vocabularies and weights on training data. Select using development metrics. |
+| Historical inference | [Checkpoint guard](src/olist_person3/cohorts.py), [evaluator](src/olist_person3/evaluate.py), [metrics](src/olist_person3/evaluation.py) | Load frozen fits, validate three class columns and reproduce a June prediction sample. Score the reserved population. Compute rankings, calibration, tie bounds and regional support. |
+| Interpretation | [TreeSHAP](src/olist_person3/explain.py), [group refits](src/olist_person3/ablate.py) | Explain raw class margins on June validation. Compare fixed-parameter fits under group removal and preserve the original full-model reference. |
+
+The modelling package preserves the Python module names used to serialize the historical fits. It loads the shared preprocessing implementation through its existing namespace. An update to the release, timestamps, target definition or feature registry requires a new versioned run and explicit protocol review. Mixing order keys from differently pseudonymized releases invalidates comparisons.
+
+For a future prospective evaluation, record feature values as they become available at handoff and retain review-answer dates through a predefined maturation period. Reassess neutral recall, calibration, regional support and the stability of the contact queue. Ana's business analysis can use the private ranked exports with explicit contact and intervention assumptions. A controlled prospective study would be needed to estimate incremental intervention benefit. [Reproduction guide](README.md) · [Regional evidence](results/evaluation/regions.csv) · [Outreach evidence](results/evaluation/ties.csv)
+
