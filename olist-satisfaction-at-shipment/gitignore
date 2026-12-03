@@ -1,0 +1,25 @@
+# Private data and experiment outputs (relative to this project directory)
+/data/raw/
+/data/processed/
+/private_inputs/
+/private_runs/
+/.venv/
+
+# Local environments, caches and packaging outputs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Local secrets and private serialized artifacts
+.env
+.env.*
+*.parquet
+*.joblib
+*.pkl
+*.npz
+*.zip
