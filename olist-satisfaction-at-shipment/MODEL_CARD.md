@@ -10,7 +10,7 @@
 | Model version | v1.0, final course-project release |
 | Model type | Supervised three-class gradient-boosted decision-tree classifier |
 | Developers | MEC E 594 Group 3 |
-| Model Card last updated | 3 December 2026 |
+| Model Card last updated | 5 December 2026 |
 
 ### Architecture and fitted hyperparameters
 
@@ -112,6 +112,8 @@ Each grouped ablation refitted the same 500-round model on the same training ord
 ![Changes from the full model after refitting without each feature group. Removing order and monetary fields produces the largest loss in both macro-F1 and dissatisfied average precision.](person3/results/ablation/group_removals.png)
 
 Six optional customer fields use previous purchases and answered reviews for the same stable customer identifier. Only 182 of 4,107 June orders had an observed prior purchase and 143 had a prior rating. The matched 62-feature comparison increased June macro-F1 for weighted logistic regression by 0.0032 and balanced CatBoost by 0.0021. Balanced 118-round LightGBM fell by 0.0028 and XGBoost by 0.0072; the shallow tree was unchanged. The 500-round primary model retains the common 56 fields. [Matched comparisons](person3/results/development/customer_history_comparison.csv) · [Coverage and missingness](person3/results/development/history_coverage.csv)
+
+A supplementary post-selection experiment extended the customer-history comparison to the final 500-round balanced LightGBM configuration. The paired refits used the same 75,070 training and 4,107 June validation orders, fixed hyperparameters, balanced training weights and seed. The 56-feature control reproduced all reported original June aggregate metrics exactly. Adding six customer-history fields reduced macro-F1 from 0.3990 to 0.3970 and dissatisfied AP from 0.2179 to 0.2126, although balanced accuracy increased from 0.4039 to 0.4078. The differences are descriptive and statistical significance has not been established. This exploratory comparison does not change the frozen 56-feature primary model, and no further historical evaluation or model reselection was performed. [Supplementary experiment](person3/results/development/history_500_exploratory/README.md) · [Comparison](person3/results/development/history_500_exploratory/comparison.csv).
 
 ## Ethical considerations
 
