@@ -5,10 +5,10 @@
 
 This project uses the Brazilian Olist e-commerce dataset to predict an order's eventual review class at the moment it is handed to the carrier. We compare conventional and gradient-boosted classifiers, investigate feature importance and customer history, and evaluate a separate fixed-budget strategy for prioritizing potentially dissatisfied customers for outreach.
 
-- [Model Card](MODEL_CARD.md): preferred classifier, evaluation, intended use and limitations.
-- [Modelling and reproduction instructions](person3/README.md): installation, cohort assembly, training, evaluation and interpretation.
-- [Technical architecture and next steps](person3/ARCHITECTURE_AND_NEXT_STEPS.md): modelling workflow and deployment considerations for the shared architecture document.
-- [Final model comparison](person3/results/evaluation/comparison.csv): aggregate metrics for the 14 evaluated configurations.
+- [Model Card](olist-satisfaction-at-shipment/MODEL_CARD.md): preferred classifier, evaluation, intended use and limitations.
+- [Modelling and reproduction instructions](olist-satisfaction-at-shipment/person3/README.md): installation, cohort assembly, training, evaluation and interpretation.
+- [Technical architecture and next steps](olist-satisfaction-at-shipment/person3/ARCHITECTURE_AND_NEXT_STEPS.md): modelling workflow and deployment considerations for the shared architecture document.
+- [Final model comparison](olist-satisfaction-at-shipment/person3/results/evaluation/comparison.csv): aggregate metrics for the 14 evaluated configurations.
 
 ## 1. Project overview and final evaluation protocol
 
@@ -32,7 +32,7 @@ This project uses the Brazilian Olist e-commerce dataset to predict an order's e
 | Historical holdout (July–Aug 2018) | 12,917 | 1,280 | 909 | 10,728 | Eventual eligible review |
 | Total | 92,094 | 12,202 | 7,602 | 72,290 | Split-specific eligibility |
 
-The final protocol uses a zero-day maturation gap. Of 6,027 otherwise eligible June handoffs, 4,107 (68.14%) had an eligible answer before the selection cutoff. Late answers were not used to select models. Earlier feasibility work had already examined July–August; the frozen historical holdout is therefore not a completely untouched independent test set. Model roles were fixed before the final historical scoring and the checkpoints were not refitted using June labels. The [frozen protocol](person3/src/olist_person3/config/protocol.json) and [Model Card](MODEL_CARD.md) document the population and feature definitions.
+The final protocol uses a zero-day maturation gap. Of 6,027 otherwise eligible June handoffs, 4,107 (68.14%) had an eligible answer before the selection cutoff. Late answers were not used to select models. Earlier feasibility work had already examined July–August; the frozen historical holdout is therefore not a completely untouched independent test set. Model roles were fixed before the final historical scoring and the checkpoints were not refitted using June labels. The [frozen protocol](olist-satisfaction-at-shipment/person3/src/olist_person3/config/protocol.json) and [Model Card](olist-satisfaction-at-shipment/MODEL_CARD.md) document the population and feature definitions.
 
 ### Relationship to the original data pipeline
 
@@ -52,9 +52,9 @@ Six conventional baseline configurations were compared with balanced and unweigh
 | Conventional baseline | Weighted logistic regression with customer history | 0.3842 | 0.3761 | 0.1893 | 305 |
 | Outreach comparator | Unweighted depth-4 decision tree | 0.3423 | 0.3522 | 0.1800 | 310 |
 
-![June validation and historical macro-F1 for the 14 evaluated models](person3/results/evaluation/model_comparison.png)
+![June validation and historical macro-F1 for the 14 evaluated models](olist-satisfaction-at-shipment/person3/results/evaluation/model_comparison.png)
 
-The primary classifier improves historical macro-F1 over the strongest evaluated conventional baseline, but neutral recall remains only 12.65%. A majority-class prediction achieves 83.05% historical accuracy, so accuracy alone is misleading. The primary classifier achieves 68.65% accuracy and 0.4123 balanced accuracy. Detailed per-class results, calibration, regional support, TreeSHAP and feature ablation are in the [Model Card](MODEL_CARD.md).
+The primary classifier improves historical macro-F1 over the strongest evaluated conventional baseline, but neutral recall remains only 12.65%. A majority-class prediction achieves 83.05% historical accuracy, so accuracy alone is misleading. The primary classifier achieves 68.65% accuracy and 0.4123 balanced accuracy. Detailed per-class results, calibration, regional support, TreeSHAP and feature ablation are in the [Model Card](olist-satisfaction-at-shipment/MODEL_CARD.md).
 
 The separate CatBoost outreach model flags 1,292 of 12,917 historical orders and identifies 341 of the 1,280 dissatisfied orders: 26.39% contact precision, 26.64% contact recall and 2.66× lift over random targeting. These are retrospective targeting results, not evidence that outreach prevents dissatisfaction. Any ROI calculation requires separate, explicit intervention-effectiveness and cost assumptions.
 
@@ -113,7 +113,7 @@ python -m pytest -q tests
 python -m pytest -q person3/tests
 ```
 
-The two libraries are separately installable as `olist-pipeline` and `olist-person3` and import as `olist_pipeline` and `olist_person3`. The public modelling suite checks imports, feature groups, temporal boundaries, class weights, class ordering, stable ranking and aggregate results without private data or checkpoints. See [modelling dependencies](person3/pyproject.toml) and [public test instructions](person3/README.md#installation-and-public-smoke-test). Use `python -m ruff check src tests` and `python -m ruff format --check src tests` for the upstream package's configured code-quality checks.
+The two libraries are separately installable as `olist-pipeline` and `olist-person3` and import as `olist_pipeline` and `olist_person3`. The public modelling suite checks imports, feature groups, temporal boundaries, class weights, class ordering, stable ranking and aggregate results without private data or checkpoints. See [modelling dependencies](olist-satisfaction-at-shipment/person3/pyproject.toml) and [public test instructions](olist-satisfaction-at-shipment/person3/README.md#installation-and-public-smoke-test). Use `python -m ruff check src tests` and `python -m ruff format --check src tests` for the upstream package's configured code-quality checks.
 
 ## 5. Data preparation
 
@@ -133,7 +133,7 @@ product_category_name_translation.csv
 olist_geolocation_dataset.csv
 ```
 
-The upstream loader detects geolocation by its header and supports the gzipped representation as well. Exact final reproduction requires the matching raw files described in the modelling [input fingerprints](person3/INPUT_FINGERPRINTS.json).
+The upstream loader detects geolocation by its header and supports the gzipped representation as well. Exact final reproduction requires the matching raw files described in the modelling [input fingerprints](olist-satisfaction-at-shipment/person3/INPUT_FINGERPRINTS.json).
 
 Configure a locally managed pseudonymization secret for a new upstream release. Keep the secret outside version control. The following Bash example generates a random secret for the current session; in PowerShell use the second command instead. Maintain the same authorized secret privately if regenerating the same release; generating a new secret changes its keys.
 
@@ -168,7 +168,7 @@ The upstream CLI also supports `--drop-sensitive-proxies` and custom configurati
 | Preprocessing | `preprocessing.py`: train-only imputation and indicators, skew transforms, winsorization, standardization and categorical encoding. |
 | Checks and outputs | `validation.py`, `pipeline.py`: schema, privacy, temporal and preprocessing checks, reports and artifacts. |
 
-The original [data dictionary](docs/data_dictionary.md), [data-quality report](reports/data_quality_report.md), [privacy documentation](docs/privacy_and_responsible_ai.md) and [upstream methodology](docs/presentation_data_methodology.md) describe this stage and its original feature inventory. Their historical counts should not be used as final model evaluation populations.
+The original [data dictionary](olist-satisfaction-at-shipment/docs/data_dictionary.md), [data-quality report](olist-satisfaction-at-shipment/reports/data_quality_report.md), [privacy documentation](olist-satisfaction-at-shipment/docs/privacy_and_responsible_ai.md) and [upstream methodology](olist-satisfaction-at-shipment/docs/presentation_data_methodology.md) describe this stage and its original feature inventory. Their historical counts should not be used as final model evaluation populations.
 
 For upstream outputs only, the existing loader supports readable and model-ready views:
 
@@ -193,7 +193,7 @@ The final cohort builder requires the authorized two-part team release, extracte
 | `OLIST_RUN_DIR` | `private_runs` |
 | `OLIST_CHECKPOINT_ROOT` | `private_inputs/checkpoints` |
 
-See [exact team workflow](person3/README.md#data-preparation) for the required release contents and fingerprint verification. Assemble the final cohorts:
+See [exact team workflow](olist-satisfaction-at-shipment/person3/README.md#data-preparation) for the required release contents and fingerprint verification. Assemble the final cohorts:
 
 ```bash
 python -m olist_person3.cohorts
@@ -214,7 +214,7 @@ python -m olist_person3.compare
 
 The workflow trains conventional baselines, executes the original seeded boosting search, compares boosting rounds on chronological inner partitions and runs matched customer-history experiments. Keep an empty private run directory for a new reproduction, or resume only a compatible completed run. The published primary classifier uses 500 boosting iterations and the common 56 predictors.
 
-To replay the original frozen fits and reproduce their evaluation and interpretation, provide the trusted original checkpoints at the [model inventory](person3/src/olist_person3/config/models.json) paths with their paired `validation.parquet` exports:
+To replay the original frozen fits and reproduce their evaluation and interpretation, provide the trusted original checkpoints at the [model inventory](olist-satisfaction-at-shipment/person3/src/olist_person3/config/models.json) paths with their paired `validation.parquet` exports:
 
 ```bash
 python -m olist_person3.evaluate
@@ -222,7 +222,7 @@ python -m olist_person3.explain
 python -m olist_person3.ablate
 ```
 
-These modules verify the original checkpoint fingerprints and required alignment before scoring. Explanation uses the selected classifier; ablation refits the documented feature removals on development data. Fresh fits may have different binary fingerprints. Exact original-model replay is distinct from fresh development training. See [detailed commands and prerequisites](person3/README.md#frozen-evaluation-and-interpretation). Public aggregate evidence is available without restricted inputs in [evaluation](person3/results/evaluation/), [development](person3/results/development/), [SHAP](person3/results/shap/) and [ablation](person3/results/ablation/).
+These modules verify the original checkpoint fingerprints and required alignment before scoring. Explanation uses the selected classifier; ablation refits the documented feature removals on development data. Fresh fits may have different binary fingerprints. Exact original-model replay is distinct from fresh development training. See [detailed commands and prerequisites](olist-satisfaction-at-shipment/person3/README.md#frozen-evaluation-and-interpretation). Public aggregate evidence is available without restricted inputs in [evaluation](olist-satisfaction-at-shipment/person3/results/evaluation/), [development](olist-satisfaction-at-shipment/person3/results/development/), [SHAP](olist-satisfaction-at-shipment/person3/results/shap/) and [ablation](olist-satisfaction-at-shipment/person3/results/ablation/).
 
 ## 7. Final predictors and safeguards
 
@@ -235,24 +235,24 @@ These modules verify the original checkpoint fingerprints and required alignment
 | Seller, category, state and platform history | 20 |
 | **Total** | **56** |
 
-Six optional customer-history fields summarize previous purchases and answered reviews. The 62-feature extension is tested separately; the primary model retains the 56 common predictors. See the [final feature dictionary](person3/FEATURES.csv).
+Six optional customer-history fields summarize previous purchases and answered reviews. The 62-feature extension is tested separately; the primary model retains the 56 common predictors. See the [final feature dictionary](olist-satisfaction-at-shipment/person3/FEATURES.csv).
 
 - Exclude current-order review information, actual delivery outcomes, final order status, identifiers and future-derived flags from the predictors.
 - Withhold undated payment variables and distances based on full-dataset geolocation centroids because availability at handoff cannot be established from the snapshot. Exclude the original customer-history count and invalid-handoff flag from the common predictors.
 - Historical features use valid events strictly before the current handoff, exclude the current order's own events and may update as new observations become available. Approval timing must be valid; invalid deliveries cannot enter the delivery ledger.
 - Fit learned preprocessing and class weights on the eligible training data only. Use June validation for model selection and do not use historical scores to select the frozen roles.
-- Preserve the final cohort and schema fingerprints, class order and deterministic outreach ranking. Geography, catalogue, booked price and promise fields remain subject to the point-in-time assumptions described in the [Model Card](MODEL_CARD.md).
+- Preserve the final cohort and schema fingerprints, class order and deterministic outreach ranking. Geography, catalogue, booked price and promise fields remain subject to the point-in-time assumptions described in the [Model Card](olist-satisfaction-at-shipment/MODEL_CARD.md).
 
 ## 8. Responsible use, privacy and limitations
 
 - **Data minimization and privacy:** upstream raw identifiers, ZIP prefixes, coordinates and exact timestamps are removed from its released modelling views. Pseudonymous keys still permit linkage; they do not make the release anonymous. Keep release data, event caches, row-level predictions and individual explanations in authorized private storage.
-- **Geographic bias:** state and region may proxy for socioeconomic or logistics conditions. The original pipeline's k-anonymity audit flags small groups; regional performance on the final cohort is reported in the [regional results](person3/results/evaluation/regions.csv). Sparse regional support and absent protected-group labels limit fairness conclusions.
+- **Geographic bias:** state and region may proxy for socioeconomic or logistics conditions. The original pipeline's k-anonymity audit flags small groups; regional performance on the final cohort is reported in the [regional results](olist-satisfaction-at-shipment/person3/results/evaluation/regions.csv). Sparse regional support and absent protected-group labels limit fairness conclusions.
 - **Label availability and selection:** labels arrive after handoff and only reviewed orders with eligible answers are observed. June label maturity, temporal shift and the previously explored historical period limit generalizability. There is no evidence of current production performance.
 - **Model limitations:** neutral recall is low; customer history is sparse; class weighting changes score calibration. Scores are not reliable absolute risks without further calibration. SHAP and ablation describe associations and conditional predictive contributions, not causal effects.
 - **Operational use:** the model is for research and decision support, not automated service denial or punitive decisions. A prospective validation and controlled outreach pilot would be needed before deployment or claims of realized ROI.
 - **Security:** verify trusted checkpoints against their frozen fingerprints before loading pickle-based model files. Never commit raw or processed data, private run outputs, credentials or pseudonymization secrets. Exact reproduction inputs must be provided through authorized storage, not a public repository.
 
-See [Model Card](MODEL_CARD.md) for the full limitations, responsible-use and reproduction discussion.
+See [Model Card](olist-satisfaction-at-shipment/MODEL_CARD.md) for the full limitations, responsible-use and reproduction discussion.
 
 ## 9. Data source, licence and team
 
