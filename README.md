@@ -9,6 +9,10 @@ This project uses the Brazilian Olist e-commerce dataset to predict an order's e
 - [Modelling and reproduction instructions](person3/README.md): installation, cohort assembly, training, evaluation and interpretation.
 - [Technical architecture and next steps](person3/ARCHITECTURE_AND_NEXT_STEPS.md): modelling workflow and deployment considerations for the shared architecture document.
 - [Final model comparison](person3/results/evaluation/comparison.csv): aggregate metrics for the 14 evaluated configurations.
+- [Business impact and outreach analysis](person4/README.md): contact capacity, financial evaluation and operational recommendations.
+- [Business impact and ROI](person4/BUSINESS_IMPACT_AND_ROI.md): financial scenarios, sensitivity and break-even analysis.
+- [Responsible business use](person4/RESPONSIBLE_BUSINESS_USE.md): operational safeguards, human oversight and intervention limitations.
+- [Integrated system architecture and next steps](person4/ARCHITECTURE_AND_NEXT_STEPS.md): proposed end-to-end workflow, deployment architecture and implementation roadmap.
 
 ## 1. Project overview and final evaluation protocol
 
@@ -58,6 +62,35 @@ The primary classifier improves historical macro-F1 over the strongest evaluated
 
 The separate CatBoost outreach model flags 1,292 of 12,917 historical orders and identifies 341 of the 1,280 dissatisfied orders: 26.39% contact precision, 26.64% contact recall and 2.66× lift over random targeting. These are retrospective targeting results, not evidence that outreach prevents dissatisfaction. Any ROI calculation requires separate, explicit intervention-effectiveness and cost assumptions.
 
+### Business impact and operational evaluation
+
+The business analysis extends the frozen CatBoost outreach results to seven contact capacities, compares model-guided outreach with random targeting, and evaluates potential financial performance under illustrative business assumptions.
+
+| Business metric | Result |
+|---|---:|
+| Primary contact budget | 10% |
+| Expected dissatisfied orders identified through random targeting | 128.03 |
+| Additional dissatisfied orders identified through model-guided targeting | Approximately 213 |
+| Assumed cost per contact | R$5 |
+| Assumed intervention effectiveness | 30% |
+| Assumed value per successful intervention | R$100 |
+| Total variable outreach cost | R$6,460 |
+| Expected financial benefit | R$10,230 |
+| Expected net benefit | R$3,770 |
+| Illustrative outreach-level ROI | 58.36% |
+| Break-even intervention effectiveness | 18.94% |
+
+![Potential net benefit across financial scenarios](person4/figures/roi_scenario_comparison.png)
+
+Among the seven evaluated historical contact budgets, the 10% scenario produces the highest expected total net benefit under the moderate financial assumptions, while the 1% scenario produces the highest percentage ROI.
+
+The financial evaluation includes conservative, moderate and optimistic scenarios, 270 sensitivity calculations, marginal financial returns and fixed implementation cost analysis.
+
+Financial assumptions are hypothetical and do not represent measured Olist operational costs or realized savings. The primary ROI excludes fixed implementation costs, which are evaluated separately.
+
+See the [Business Impact and ROI analysis](person4/BUSINESS_IMPACT_AND_ROI.md), [Python notebook](person4/Outreach_and_ROI_Analysis.ipynb) and [aggregate results](person4/tables/) for the complete methodology and supporting evidence.
+
+
 ## 3. Repository structure
 
 The project directory is `olist-satisfaction-at-shipment/` inside the shared GitHub repository.
@@ -89,9 +122,26 @@ olist-satisfaction-at-shipment/
         ├── evaluation/
         ├── shap/
         └── ablation/
+├── person4/
+│   ├── README.md
+│   ├── BUSINESS_IMPACT_AND_ROI.md
+│   ├── RESPONSIBLE_BUSINESS_USE.md
+│   ├── ARCHITECTURE_AND_NEXT_STEPS.md
+│   ├── Outreach_and_ROI_Analysis.ipynb
+│   ├── requirements.txt
+│   ├── environment.json
+│   ├── figures/
+│   └── tables/
 ```
 
-The team-wide architecture and next-steps document is intended to consolidate the modelling, data and business-analysis workflows. The linked modelling architecture document above describes the available technical component. The repository structure shown here describes the integrated preprocessing and modelling files; research notebooks and business-analysis materials may be added separately without embedding reusable training logic in notebooks.
+The repository integrates data preparation, conventional and advanced modelling, model interpretation, and business impact evaluation.
+
+The [integrated system architecture and next steps](person4/ARCHITECTURE_AND_NEXT_STEPS.md) document consolidates the data, modelling and business-analysis workflows into a proposed operational architecture and implementation roadmap.
+
+Detailed technical modelling and deployment considerations are preserved in the [modelling architecture document](person3/ARCHITECTURE_AND_NEXT_STEPS.md).
+
+The business-analysis notebook consumes frozen model predictions without retraining or modifying the selected models.
+
 
 ## 4. Installation and public checks
 
@@ -224,6 +274,33 @@ python -m olist_person3.ablate
 
 These modules verify the original checkpoint fingerprints and required alignment before scoring. Explanation uses the selected classifier; ablation refits the documented feature removals on development data. Fresh fits may have different binary fingerprints. Exact original-model replay is distinct from fresh development training. See [detailed commands and prerequisites](person3/README.md#frozen-evaluation-and-interpretation). Public aggregate evidence is available without restricted inputs in [evaluation](person3/results/evaluation/), [development](person3/results/development/), [SHAP](person3/results/shap/) and [ablation](person3/results/ablation/).
 
+### Business outreach and financial evaluation
+
+The business-analysis component uses the frozen prediction handoff supplied by the advanced modelling workflow.
+
+The analysis was developed and executed in Google Colab and does not require additional model training.
+
+To reproduce the analysis:
+
+1. Obtain the authorized `person4_Outreach_Handoff.zip` file supplied by the modelling component.
+2. Open the [Outreach and ROI Analysis notebook](person4/Outreach_and_ROI_Analysis.ipynb) in Google Colab.
+3. Upload the original handoff ZIP to the Colab working directory (`/content/`).
+4. Execute all notebook cells sequentially.
+
+The notebook performs input integrity verification, cohort and ranking validation, historical outreach reconciliation, contact capacity analysis, financial scenario evaluation, sensitivity analysis and automated financial consistency checks.
+
+The analysis exports 18 aggregate CSV tables and eight analytical figures, together with the recorded Python software environment.
+
+Supporting resources:
+
+- [Business analysis instructions](person4/README.md)
+- [Python dependencies](person4/requirements.txt)
+- [Execution environment](person4/environment.json)
+- [Aggregate analytical results](person4/tables/)
+- [Analytical and architecture figures](person4/figures/)
+
+Order-level predictions and other restricted reproduction inputs must remain in authorized private storage.
+
 ## 7. Final predictors and safeguards
 
 | Common feature group | Count |
@@ -253,6 +330,11 @@ Six optional customer-history fields summarize previous purchases and answered r
 - **Security:** verify trusted checkpoints against their frozen fingerprints before loading pickle-based model files. Never commit raw or processed data, private run outputs, credentials or pseudonymization secrets. Exact reproduction inputs must be provided through authorized storage, not a public repository.
 
 See [Model Card](MODEL_CARD.md) for the full limitations, responsible-use and reproduction discussion.
+See the [Model Card](MODEL_CARD.md) for detailed technical model limitations, privacy considerations and reproduction requirements.
+The [Responsible Business Use](person4/RESPONSIBLE_BUSINESS_USE.md) document provides additional operational safeguards, outreach error analysis, human oversight requirements and recommendations for controlled intervention testing.
+The [Business Impact and ROI](person4/BUSINESS_IMPACT_AND_ROI.md) analysis evaluates financial uncertainty and the conditions required for potential economic viability.
+The [System Architecture and Next Steps](person4/ARCHITECTURE_AND_NEXT_STEPS.md) document outlines the proposed operational workflow and staged implementation roadmap.
+No live customer intervention experiment or production deployment has been conducted.
 
 ## 9. Data source, licence and team
 
@@ -263,6 +345,6 @@ The Olist Brazilian E-Commerce Public Dataset is listed on Kaggle under [CC BY-N
 | Person 1 | Data preparation, feature engineering and upstream pipeline | Sina |
 | Person 2 | Conventional baseline modelling | Belinda |
 | Person 3 | Advanced modelling, corrected evaluation, interpretation and Model Card | Mohammadhossein |
-| Person 4 | Business risk, ROI analysis and system architecture | Ana |
+| Person 4 | Business risk, ROI analysis, system architecture and responsible business use | Ana |
 
 The repository is a course-project research implementation; it does not contain a deployed customer-facing service or establish a dedicated support channel.
