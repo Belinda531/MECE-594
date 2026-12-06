@@ -1,0 +1,3 @@
+Strategy,scenarios,profitable_scenarios,minimum_roi,maximum_roi,minimum_net_benefit,maximum_net_benefit,Profitable Scenarios (%)
+CatBoost Outreach,135,87,-83.50425696594426,559.8297213622291,-8631.0,21699.0,64.44444444444444
+Random Targeting,135,24,-93.80661144228534,147.73554230858562,-9695.851358674614,5726.229619880778,17.77777777777778

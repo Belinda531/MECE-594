@@ -1,0 +1,17 @@
+Evidence Type,Metric,Value
+Historical,Evaluated orders,12917.0
+Historical,Contact opportunities,1292.0
+Historical,Dissatisfied orders identified,341.0
+Benchmark,Random expected identification,128.02972826507704
+Historical,Outreach precision (%),26.393188854489164
+Historical,Outreach recall (%),26.640625
+Historical,Lift over random targeting,2.663443909636223
+Illustrative,Expected outreach cost (BRL),6460.0
+Illustrative,Expected financial benefit (BRL),10230.0
+Illustrative,Expected net benefit (BRL),3770.0
+Illustrative,Outreach ROI (%),58.35913312693498
+Illustrative,Incremental value over random (BRL),6389.108152047689
+Illustrative,Break-even effectiveness (%),18.944281524926687
+Illustrative,Maximum contact cost (BRL),7.91795665634675
+Illustrative,Fixed-cost headroom (BRL),3770.0
+Sensitivity,Profitable assumption combinations (%),64.44444444444444
