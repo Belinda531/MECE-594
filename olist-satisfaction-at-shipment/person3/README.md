@@ -52,6 +52,10 @@ python -m olist_person3.refine
 python -m olist_person3.compare
 ```
 
+## Supplementary customer-history experiment
+
+A post-selection paired comparison refitted the 500-round balanced LightGBM with 56 and 62 predictors. June macro-F1 was 0.3990 and 0.3970, respectively; the frozen primary model and original historical evaluation remain unchanged. This is exploratory, not independent test evidence. [Aggregate results and reproduction notebook](results/development/history_500_exploratory/README.md).
+
 ## Frozen evaluation and interpretation
 
 Exact historical replay uses the 14 original trusted checkpoints at their inventory paths. Keep each original `validation.parquet` beside its `model.joblib`. Before historical inference, the evaluator checks model hashes, ordered features, validation IDs and labels, and all three probabilities for a seeded validation sample. It applies the shared scorer and saves regional and outreach summaries. Native LightGBM TreeSHAP uses the primary checkpoint and 768 June validation orders. Group ablation uses the full model's original validation predictions as its reference and refits the documented removals only on development data. For access limited to a single analysis, explanation requires the primary checkpoint, and ablation also requires its paired validation export. [Model inventory](src/olist_person3/config/models.json) · [Ablation groups](results/ablation/groups.json)
