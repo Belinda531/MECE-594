@@ -80,7 +80,7 @@ The business analysis extends the frozen CatBoost outreach results to seven cont
 | Illustrative outreach-level ROI | 58.36% |
 | Break-even intervention effectiveness | 18.94% |
 
-![Potential net benefit across financial scenarios](person4/figures/roi_scenario_comparison.png)
+![Potential net benefit across financial scenarios](olist-satisfaction-at-shipment/person4/figures/roi_scenario_comparison.png)
 
 Among the seven evaluated historical contact budgets, the 10% scenario produces the highest expected total net benefit under the moderate financial assumptions, while the 1% scenario produces the highest percentage ROI.
 
@@ -88,7 +88,7 @@ The financial evaluation includes conservative, moderate and optimistic scenario
 
 Financial assumptions are hypothetical and do not represent measured Olist operational costs or realized savings. The primary ROI excludes fixed implementation costs, which are evaluated separately.
 
-See the [Business Impact and ROI analysis](person4/BUSINESS_IMPACT_AND_ROI.md), [Python notebook](person4/Outreach_and_ROI_Analysis.ipynb) and [aggregate results](person4/tables/) for the complete methodology and supporting evidence.
+See the [Business Impact and ROI analysis](olist-satisfaction-at-shipment/person4/BUSINESS_IMPACT_AND_ROI.md), [Python notebook](olist-satisfaction-at-shipment/person4/Outreach_and_ROI_Analysis.ipynb) and [aggregate results](olist-satisfaction-at-shipment/person4/tables/) for the complete methodology and supporting evidence.
 
 
 ## 3. Repository structure
@@ -136,9 +136,9 @@ olist-satisfaction-at-shipment/
 
 The repository integrates data preparation, conventional and advanced modelling, model interpretation, and business impact evaluation.
 
-The [integrated system architecture and next steps](person4/ARCHITECTURE_AND_NEXT_STEPS.md) document consolidates the data, modelling and business-analysis workflows into a proposed operational architecture and implementation roadmap.
+The [integrated system architecture and next steps](olist-satisfaction-at-shipment/person4/ARCHITECTURE_AND_NEXT_STEPS.md) document consolidates the data, modelling and business-analysis workflows into a proposed operational architecture and implementation roadmap.
 
-Detailed technical modelling and deployment considerations are preserved in the [modelling architecture document](person3/ARCHITECTURE_AND_NEXT_STEPS.md).
+Detailed technical modelling and deployment considerations are preserved in the [modelling architecture document](olist-satisfaction-at-shipment/person3/ARCHITECTURE_AND_NEXT_STEPS.md).
 
 The business-analysis notebook consumes frozen model predictions without retraining or modifying the selected models.
 
@@ -283,7 +283,7 @@ The analysis was developed and executed in Google Colab and does not require add
 To reproduce the analysis:
 
 1. Obtain the authorized `person4_Outreach_Handoff.zip` file supplied by the modelling component.
-2. Open the [Outreach and ROI Analysis notebook](person4/Outreach_and_ROI_Analysis.ipynb) in Google Colab.
+2. Open the [Outreach and ROI Analysis notebook](olist-satisfaction-at-shipment/person4/Outreach_and_ROI_Analysis.ipynb) in Google Colab.
 3. Upload the original handoff ZIP to the Colab working directory (`/content/`).
 4. Execute all notebook cells sequentially.
 
@@ -293,11 +293,11 @@ The analysis exports 18 aggregate CSV tables and eight analytical figures, toget
 
 Supporting resources:
 
-- [Business analysis instructions](person4/README.md)
-- [Python dependencies](person4/requirements.txt)
-- [Execution environment](person4/environment.json)
-- [Aggregate analytical results](person4/tables/)
-- [Analytical and architecture figures](person4/figures/)
+- [Business analysis instructions](olist-satisfaction-at-shipment/person4/README.md)
+- - [Python dependencies](olist-satisfaction-at-shipment/person4/requirements.txt)
+- [Execution environment](olist-satisfaction-at-shipment/person4/environment.json)
+- [Aggregate analytical results](olist-satisfaction-at-shipment/person4/tables/)
+- [Analytical and architecture figures](olist-satisfaction-at-shipment/person4/figures/)
 
 Order-level predictions and other restricted reproduction inputs must remain in authorized private storage.
 
