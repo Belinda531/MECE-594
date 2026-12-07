@@ -1,0 +1,12 @@
+Metric,Value
+Total evaluated orders,12917.0
+Total dissatisfied orders,1280.0
+Selected orders,1292.0
+Contact budget (%),10.002322520709143
+Dissatisfied orders identified,341.0
+Population dissatisfaction rate (%),9.909421692343424
+Outreach precision (%),26.393188854489164
+Outreach recall (%),26.640625
+Lift over random targeting,2.663443909636223
+Expected dissatisfied orders with random targeting,128.02972826507704
+Additional dissatisfied orders identified,212.97027173492296

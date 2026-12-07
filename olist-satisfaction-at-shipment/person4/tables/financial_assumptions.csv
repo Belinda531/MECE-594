@@ -1,0 +1,4 @@
+Scenario,Cost per Contact (BRL),Intervention Effectiveness,Value per Success (BRL)
+Conservative,5.0,0.15,75.0
+Moderate,5.0,0.3,100.0
+Optimistic,5.0,0.45,125.0
