@@ -294,7 +294,7 @@ The analysis exports 18 aggregate CSV tables and eight analytical figures, toget
 Supporting resources:
 
 - [Business analysis instructions](olist-satisfaction-at-shipment/person4/README.md)
-- - [Python dependencies](olist-satisfaction-at-shipment/person4/requirements.txt)
+- [Python dependencies](olist-satisfaction-at-shipment/person4/requirements.txt)
 - [Execution environment](olist-satisfaction-at-shipment/person4/environment.json)
 - [Aggregate analytical results](olist-satisfaction-at-shipment/person4/tables/)
 - [Analytical and architecture figures](olist-satisfaction-at-shipment/person4/figures/)
