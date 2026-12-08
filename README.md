@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35838415/README.md)
 # Predicting Customer Satisfaction at Carrier Handoff (Olist)
 
 **MEC E 594 — Applied Machine Learning for Engineers | Group 3 | Fall 2026**
